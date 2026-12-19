@@ -56,7 +56,7 @@ def prepare_image(raw: bytes):
     return base64.standard_b64encode(buf.getvalue()).decode()
 
 def call_ai(img_b64, model):
-    client = anthropic.Anthropic(api_key=os.getenv("GEMINI_API_KEY"))
+    client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
     resp = client.messages.create(
         model=model, max_tokens=700, temperature=0,
         system=PROMPT,
